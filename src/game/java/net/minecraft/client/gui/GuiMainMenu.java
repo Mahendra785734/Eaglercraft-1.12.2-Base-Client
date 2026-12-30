@@ -164,19 +164,8 @@ public class GuiMainMenu extends GuiScreen {
 		backgroundTexture2 = this.mc.getTextureManager().getDynamicTextureLocation("background", viewportTexture2);
 		this.field_193978_M = this.fontRendererObj.getStringWidth("Resources copyright Mojang AB");
 		this.field_193979_N = this.width - this.field_193978_M - 2;
-		Calendar calendar = Calendar.getInstance();
-		calendar.setTime(new Date());
 
-		if (calendar.get(2) + 1 == 12 && calendar.get(5) == 24) {
-			this.splashText = I18n.format("eaglercraft.splashes.xmas");
-		} else if (calendar.get(2) + 1 == 1 && calendar.get(5) == 1) {
-			this.splashText = I18n.format("eaglercraft.splashes.newyear");
-		} else if (calendar.get(2) + 1 == 10 && calendar.get(5) == 31) {
-			this.splashText = I18n.format("eaglercraft.splashes.halloween");
-		}
-
-		int i = 24;
-		int j = this.height / 4 + 48;
+		int j = this.height / 2 - 34;
 
 		if (this.mc.isDemo()) {
 			this.addDemoButtons(j, 24);
@@ -184,9 +173,9 @@ public class GuiMainMenu extends GuiScreen {
 			this.addSingleplayerMultiplayerButtons(j, 24);
 		}
 
-		this.buttonList.add(new GuiButton(0, this.width / 2 - 100, j + 72 + 12, 98, 20, I18n.format("menu.options")));
-		this.buttonList.add(new GuiButton(4, this.width / 2 + 2, j + 72 + 12, 98, 20, I18n.format("Edit Profile")));
-		this.buttonList.add(new GuiButtonLanguage(5, this.width / 2 - 124, j + 72 + 12));
+		this.buttonList.add(new GuiButton(0, this.width / 2 - 110, j + 84, 106, 20, I18n.format("menu.options")));
+		this.buttonList.add(new GuiButton(4, this.width / 2 + 4, j + 84, 106, 20, I18n.format("Edit Profile")));
+		this.buttonList.add(new GuiButtonLanguage(5, this.width / 2 - 134, j + 84));
 	}
 
 	/**
@@ -194,20 +183,20 @@ public class GuiMainMenu extends GuiScreen {
 	 * bought the game.
 	 */
 	private void addSingleplayerMultiplayerButtons(int p_73969_1_, int p_73969_2_) {
-		this.buttonList.add(new GuiButton(1, this.width / 2 - 100, p_73969_1_, I18n.format("menu.singleplayer")));
+		this.buttonList.add(new GuiButton(1, this.width / 2 - 110, p_73969_1_, 220, 20, I18n.format("menu.singleplayer")));
 		this.buttonList.add(
-				new GuiButton(2, this.width / 2 - 100, p_73969_1_ + p_73969_2_ * 1, I18n.format("menu.multiplayer")));
+				new GuiButton(2, this.width / 2 - 110, p_73969_1_ + p_73969_2_ * 1, 220, 20, I18n.format("menu.multiplayer")));
 		this.buttonList
-				.add(new GuiButton(14, this.width / 2 - 100, p_73969_1_ + p_73969_2_ * 2, I18n.format("menu.credits")));
+				.add(new GuiButton(14, this.width / 2 - 110, p_73969_1_ + p_73969_2_ * 2, 220, 20, I18n.format("menu.credits")));
 	}
 
 	/**
 	 * Adds Demo buttons on Main Menu for players who are playing Demo.
 	 */
 	private void addDemoButtons(int p_73972_1_, int p_73972_2_) {
-		this.buttonList.add(new GuiButton(11, this.width / 2 - 100, p_73972_1_, I18n.format("menu.playdemo")));
+		this.buttonList.add(new GuiButton(11, this.width / 2 - 110, p_73972_1_, 220, 20, I18n.format("menu.playdemo")));
 		this.buttonResetDemo = this.addButton(
-				new GuiButton(12, this.width / 2 - 100, p_73972_1_ + p_73972_2_ * 1, I18n.format("menu.resetdemo")));
+				new GuiButton(12, this.width / 2 - 110, p_73972_1_ + p_73972_2_ * 1, 220, 20, I18n.format("menu.resetdemo")));
 		ISaveFormat isaveformat = this.mc.getSaveLoader();
 		WorldInfo worldinfo = isaveformat.getWorldInfo("Demo_World");
 
@@ -454,38 +443,17 @@ public class GuiMainMenu extends GuiScreen {
 		GlStateManager.disableAlpha();
 		this.renderSkybox(mouseX, mouseY, partialTicks);
 		GlStateManager.enableAlpha();
-		int i = 274;
-		int j = this.width / 2 - 137;
-		int k = 30;
-		this.drawGradientRect(0, 0, this.width, this.height, -2130706433, 16777215);
-		this.drawGradientRect(0, 0, this.width, this.height, 0, Integer.MIN_VALUE);
-		this.mc.getTextureManager().bindTexture(MINECRAFT_TITLE_TEXTURES);
-		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-
-		if ((double) this.updateCounter < 1.0E-4D) {
-			this.drawTexturedModalRect(j + 0, 30, 0, 0, 99, 44);
-			this.drawTexturedModalRect(j + 99, 30, 129, 0, 27, 44);
-			this.drawTexturedModalRect(j + 99 + 26, 30, 126, 0, 3, 44);
-			this.drawTexturedModalRect(j + 99 + 26 + 3, 30, 99, 0, 26, 44);
-			this.drawTexturedModalRect(j + 155, 30, 0, 45, 155, 44);
-		} else {
-			this.drawTexturedModalRect(j + 0, 30, 0, 0, 155, 44);
-			this.drawTexturedModalRect(j + 155, 30, 0, 45, 155, 44);
-		}
-
-		this.mc.getTextureManager().bindTexture(field_194400_H);
-
-		drawModalRectWithCustomSizedTexture(j + 88, 67, 0.0F, 0.0F, 98, 14, 128.0F, 16.0F);
-
-		GlStateManager.pushMatrix();
-		GlStateManager.translate((float) (this.width / 2 + 90), 70.0F, 0.0F);
-		GlStateManager.rotate(-20.0F, 0.0F, 0.0F, 1.0F);
-		float f = 1.8F - MathHelper.abs(
-				MathHelper.sin((float) (Minecraft.getSystemTime() % 1000L) / 1000.0F * ((float) Math.PI * 2F)) * 0.1F);
-		f = f * 100.0F / (float) (this.fontRendererObj.getStringWidth(this.splashText) + 32);
-		GlStateManager.scale(f, f, f);
-		this.drawCenteredString(this.fontRendererObj, this.splashText, 0, -8, -256);
-		GlStateManager.popMatrix();
+		int panelLeft = this.width / 2 - 148;
+		int panelTop = this.height / 2 - 82;
+		int panelRight = this.width / 2 + 148;
+		int panelBottom = this.height / 2 + 124;
+		this.drawGradientRect(0, 0, this.width, this.height, 0x66000000, 0xCC000000);
+		this.drawRect(panelLeft, panelTop, panelRight, panelBottom, 0xD9080808);
+		this.drawRect(panelLeft, panelTop, panelRight, panelTop + 1, 0xFFFFFFFF);
+		this.drawRect(panelLeft, panelBottom - 1, panelRight, panelBottom, 0xFF444444);
+		this.drawCenteredString(this.fontRendererObj, "VIOLENT", this.width / 2, panelTop + 24, 0xFFFFFFFF);
+		this.drawCenteredString(this.fontRendererObj, "CLIENT  |  EAGLERCRAFT 1.12.2", this.width / 2, panelTop + 40, 0xFFAAAAAA);
+		this.drawRect(this.width / 2 - 72, panelTop + 56, this.width / 2 + 72, panelTop + 57, 0xFF555555);
 		String s = "Minecraft 1.12.2";
 
 		if (this.mc.isDemo()) {
