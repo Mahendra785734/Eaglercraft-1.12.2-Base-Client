@@ -6,31 +6,41 @@ import java.util.ArrayList;
 import baseclient.gg.dhyeybg.baseclient.Clickgui.component.Component;
 import baseclient.gg.dhyeybg.baseclient.Clickgui.component.Frame;
 import baseclient.gg.dhyeybg.baseclient.module.Category;
+import baseclient.gg.dhyeybg.baseclient.util.AnimationUtil;
+import net.lax1dude.eaglercraft.opengl.GlStateManager;
 import net.minecraft.client.gui.GuiScreen;
 
 public class ClickGui extends GuiScreen {
 
     public static ArrayList<Frame> frames;
     public static int color = 0xFF111111;
+    private float entranceProgress;
 
     public ClickGui() {
         frames = new ArrayList<Frame>();
-        int frameX = 10;
+        entranceProgress = 0.0F;
         for (Category category : Category.values()) {
-            Frame frame = new Frame(category);
-            frame.setX(frameX);
-            frames.add(frame);
-            frameX += frame.getWidth() + 5;
+            frames.add(new Frame(category));
         }
     }
 
     @Override
     public void initGui() {
+        int index = 0;
+        for (Frame frame : frames) {
+            frame.setX(10 + (index % 4) * (frame.getWidth() + 5));
+            frame.setY(10 + (index / 4) * 180);
+            index++;
+        }
     }
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        entranceProgress = AnimationUtil.approach(entranceProgress, 1.0F, 0.16F);
         this.drawDefaultBackground();
+
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(0.0F, (1.0F - entranceProgress) * 14.0F, 0.0F);
         for (Frame frame : frames) {
             frame.renderFrame(this.fontRendererObj);
             frame.updatePosition(mouseX, mouseY);
@@ -38,6 +48,7 @@ public class ClickGui extends GuiScreen {
                 component.updateComponent(mouseX, mouseY);
             }
         }
+        GlStateManager.popMatrix();
     }
 
     @Override

@@ -22,6 +22,7 @@ public class Frame {
     private int barHeight;
     private boolean isDragging;
     private float hoverProgress;
+    private float openProgress;
     public int dragX;
     public int dragY;
 
@@ -36,6 +37,7 @@ public class Frame {
         this.open = false;
         this.isDragging = false;
         this.hoverProgress = 0.0F;
+        this.openProgress = 0.0F;
         int offsetY = this.barHeight;
 
         for (Module module : BaseClient.instance.moduleManager.getModulesInCategory(category)) {
@@ -70,9 +72,10 @@ public class Frame {
     }
 
     public void renderFrame(FontRenderer fontRenderer) {
+        openProgress = AnimationUtil.approach(openProgress, open ? 1.0F : 0.0F, 0.18F);
         int headerColor = AnimationUtil.lerpColor(0xFF111111, 0xFF292929, hoverProgress);
         Gui.drawRect(this.x, this.y, this.x + this.width, this.y + this.barHeight, headerColor);
-        Gui.drawRect(this.x, this.y + this.barHeight - 1, this.x + this.width, this.y + this.barHeight, 0xFF555555);
+        Gui.drawRect(this.x, this.y + this.barHeight - 1, this.x + this.width, this.y + this.barHeight, 0xFF777777);
 
         GlStateManager.pushMatrix();
         GlStateManager.scale(0.5f, 0.5f, 0.5f);
@@ -81,10 +84,13 @@ public class Frame {
                 (this.x + this.width - 12) * 2, (this.y + 4) * 2, 0xFFFFFFFF);
         GlStateManager.popMatrix();
 
-        if (this.open) {
+        if (openProgress > 0.01F) {
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(0.0F, -8.0F * (1.0F - openProgress), 0.0F);
             for (Component component : components) {
                 component.renderComponent();
             }
+            GlStateManager.popMatrix();
         }
     }
 

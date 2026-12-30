@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import baseclient.gg.dhyeybg.baseclient.module.combat.*;
 import baseclient.gg.dhyeybg.baseclient.module.movement.*;
 import baseclient.gg.dhyeybg.baseclient.module.render.*;
+import baseclient.gg.dhyeybg.baseclient.module.fun.*;
+import baseclient.gg.dhyeybg.baseclient.module.client.*;
 
 public class ModuleManager {
 
@@ -21,6 +23,8 @@ public class ModuleManager {
         this.modules.add(new AutoSneak());
         this.modules.add(new AutoWalk());
         this.modules.add(new Velocity());
+        this.modules.add(new Zoom());
+        this.modules.add(new Spin());
     }
 
     public Module getModule(String name) {
