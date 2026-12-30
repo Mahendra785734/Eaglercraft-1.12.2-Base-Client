@@ -87,6 +87,7 @@ public class GuiMainMenu extends GuiScreen {
 
 	private int field_193978_M;
 	private int field_193979_N;
+	private float menuProgress = 0.0F;
 
 	public GuiMainMenu() {
 		this.splashText = "missingno";
@@ -448,6 +449,9 @@ public class GuiMainMenu extends GuiScreen {
 		int panelRight = this.width / 2 + 148;
 		int panelBottom = this.height / 2 + 124;
 		this.drawGradientRect(0, 0, this.width, this.height, 0x66000000, 0xCC000000);
+		menuProgress += (1.0F - menuProgress) * 0.12F;
+		GlStateManager.pushMatrix();
+		GlStateManager.translate(0.0F, (1.0F - menuProgress) * 20.0F, 0.0F);
 		this.drawRect(panelLeft, panelTop, panelRight, panelBottom, 0xD9080808);
 		this.drawRect(panelLeft, panelTop, panelRight, panelTop + 1, 0xFFFFFFFF);
 		this.drawRect(panelLeft, panelBottom - 1, panelRight, panelBottom, 0xFF444444);
@@ -467,6 +471,7 @@ public class GuiMainMenu extends GuiScreen {
 				-1);
 
 		super.drawScreen(mouseX, mouseY, partialTicks);
+		GlStateManager.popMatrix();
 	}
 
 	/**
