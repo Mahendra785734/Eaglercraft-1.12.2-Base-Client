@@ -16,14 +16,14 @@ public class AutoWalk extends Module {
     @Override
     public void onUpdate() {
         if (mc.player != null && mc.player.movementInput != null) {
-            mc.player.movementInput.moveForward = 1.0F;
+            mc.player.movementInput.field_192832_b = 1.0F;
         }
     }
 
     @Override
     public void onDisable() {
         if (mc.player != null && mc.player.movementInput != null) {
-            mc.player.movementInput.moveForward = 0.0F;
+            mc.player.movementInput.field_192832_b = 0.0F;
         }
     }
 }
