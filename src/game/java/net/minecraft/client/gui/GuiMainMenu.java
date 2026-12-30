@@ -165,7 +165,7 @@ public class GuiMainMenu extends GuiScreen {
 		this.field_193978_M = this.fontRendererObj.getStringWidth("Resources copyright Mojang AB");
 		this.field_193979_N = this.width - this.field_193978_M - 2;
 
-		int j = this.height / 2 - 34;
+		int j = this.height / 2 - 15;
 
 		if (this.mc.isDemo()) {
 			this.addDemoButtons(j, 24);
@@ -453,7 +453,7 @@ public class GuiMainMenu extends GuiScreen {
 		this.drawRect(panelLeft, panelBottom - 1, panelRight, panelBottom, 0xFF444444);
 		this.drawCenteredString(this.fontRendererObj, "VIOLENT", this.width / 2, panelTop + 24, 0xFFFFFFFF);
 		this.drawCenteredString(this.fontRendererObj, "CLIENT  |  EAGLERCRAFT 1.12.2", this.width / 2, panelTop + 40, 0xFFAAAAAA);
-		this.drawRect(this.width / 2 - 72, panelTop + 56, this.width / 2 + 72, panelTop + 57, 0xFF555555);
+		this.drawRect(this.width / 2 - 72, panelTop + 48, this.width / 2 + 72, panelTop + 49, 0xFF555555);
 		String s = "Minecraft 1.12.2";
 
 		if (this.mc.isDemo()) {
