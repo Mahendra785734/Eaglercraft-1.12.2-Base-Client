@@ -9,71 +9,71 @@ import net.minecraft.client.gui.ScaledResolution;
 
 public class BaseClient {
 
-	public static BaseClient instance;
+    public static BaseClient instance;
 
-	public static final String NAME = "BaseClient";
-	public static final String VERSION = "v1.0.0";
+    public static final String NAME = "Violent";
+    public static final String VERSION = "v1.0.0";
+    public static final int CLICKGUI_KEY = 54;
 
-	public static final int CLICKGUI_KEY = 54;
+    public ModuleManager moduleManager;
+    public SettingsManager settingsManager;
 
-	public ModuleManager moduleManager;
-	public SettingsManager settingsManager;
+    public void init() {
+        settingsManager = new SettingsManager();
+        moduleManager = new ModuleManager();
+        System.out.println("[" + NAME + "] " + VERSION + " initialised");
+    }
 
-	public void init() {
-		settingsManager = new SettingsManager();
-		moduleManager = new ModuleManager();
-		System.out.println("[" + NAME + "] " + VERSION + " initialised");
-	}
+    public void onUpdate() {
+        if (moduleManager == null) return;
+        for (Module module : moduleManager.getModuleList()) {
+            if (module.isToggled()) module.onUpdate();
+        }
+    }
 
-	public void onUpdate() {
-		if (moduleManager == null) return;
-		for (Module m : moduleManager.getModuleList()) {
-			if (m.isToggled()) m.onUpdate();
-		}
-	}
+    public void onKey(int key) {
+        if (moduleManager == null) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.currentScreen != null) return;
 
-	public void onKey(int key) {
-		if (moduleManager == null) return;
-		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.currentScreen != null) return;
+        if (key == CLICKGUI_KEY) {
+            mc.displayGuiScreen(new ClickGui());
+            return;
+        }
+        for (Module module : moduleManager.getModuleList()) {
+            if (module.getKey() != 0 && module.getKey() == key) module.toggle();
+        }
+    }
 
-		if (key == CLICKGUI_KEY) {
-			mc.displayGuiScreen(new ClickGui());
-			return;
-		}
-		for (Module m : moduleManager.getModuleList()) {
-			if (m.getKey() != 0 && m.getKey() == key) m.toggle();
-		}
-	}
+    public void onRender2D() {
+        if (moduleManager == null) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        ScaledResolution resolution = new ScaledResolution(mc);
 
-	public void onRender2D() {
-		if (moduleManager == null) return;
-		Minecraft mc = Minecraft.getMinecraft();
-		ScaledResolution sr = new ScaledResolution(mc);
+        mc.fontRendererObj.drawStringWithShadow(NAME + " " + VERSION, 2, 2, 0xFFFFFFFF);
 
-		mc.fontRendererObj.drawStringWithShadow(NAME + " " + VERSION, 2, 2, 0xFFBD62FF);
+        int y = 14;
+        for (Module module : moduleManager.getModuleList()) {
+            if (module.isToggled()) {
+                module.onRender2D();
+                if (module.visible) {
+                    int width = mc.fontRendererObj.getStringWidth(module.getName());
+                    mc.fontRendererObj.drawStringWithShadow(module.getName(),
+                            resolution.getScaledWidth() - width - 4, y, 0xFFFFFFFF);
+                    y += 11;
+                }
+            }
+        }
+    }
 
-		int y = 2;
-		for (Module m : moduleManager.getModuleList()) {
-			if (m.isToggled()) {
-				m.onRender2D();
-				if (m.visible) {
-					int w = mc.fontRendererObj.getStringWidth(m.getName());
-					mc.fontRendererObj.drawStringWithShadow(m.getName(), sr.getScaledWidth() - w - 2, y, 0xFFBD62FF);
-					y += 10;
-				}
-			}
-		}
-	}
-
-	public boolean onVelocity(int entityId) {
-		if (moduleManager == null) return false;
-		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.player == null || mc.player.getEntityId() != entityId) return false;
-		boolean cancel = false;
-		for (Module m : moduleManager.getModuleList()) {
-			if (m.isToggled() && m.onVelocity(entityId)) cancel = true;
-		}
-		return cancel;
-	}
+    public boolean onVelocity(int entityId) {
+        if (moduleManager == null) return false;
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.player == null || mc.player.getEntityId() != entityId) return false;
+        boolean cancel = false;
+        for (Module module : moduleManager.getModuleList()) {
+            if (module.isToggled() && module.onVelocity(entityId)) cancel = true;
+        }
+        return cancel;
+    }
 }
