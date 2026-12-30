@@ -15,6 +15,8 @@ public class ModuleManager {
         this.modules.add(new ClickGUI());
         this.modules.add(new HUD());
         this.modules.add(new FullBright());
+        this.modules.add(new FPS());
+        this.modules.add(new Coordinates());
         this.modules.add(new Sprint());
         this.modules.add(new AutoSneak());
         this.modules.add(new AutoWalk());
