@@ -1,5 +1,7 @@
 package baseclient.gg.dhyeybg.baseclient.module.render;
 
+import net.minecraft.client.Minecraft;
+
 import baseclient.gg.dhyeybg.baseclient.module.Category;
 import baseclient.gg.dhyeybg.baseclient.module.Module;
 
