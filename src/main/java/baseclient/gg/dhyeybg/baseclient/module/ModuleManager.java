@@ -23,6 +23,7 @@ public class ModuleManager {
         this.modules.add(new AutoSneak());
         this.modules.add(new AutoWalk());
         this.modules.add(new Velocity());
+        this.modules.add(new KillAuraTest());
         this.modules.add(new Zoom());
         this.modules.add(new Spin());
     }
