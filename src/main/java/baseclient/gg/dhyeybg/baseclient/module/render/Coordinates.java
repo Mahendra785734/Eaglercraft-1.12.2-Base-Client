@@ -1,5 +1,7 @@
 package baseclient.gg.dhyeybg.baseclient.module.render;
 
+import net.minecraft.client.gui.ScaledResolution;
+
 import baseclient.gg.dhyeybg.baseclient.module.Category;
 import baseclient.gg.dhyeybg.baseclient.module.Module;
 
@@ -17,7 +19,7 @@ public class Coordinates extends Module {
             String text = "XYZ: " + (int) Math.floor(mc.player.posX) + ", "
                     + (int) Math.floor(mc.player.posY) + ", "
                     + (int) Math.floor(mc.player.posZ);
-            int y = mc.getScaledResolution().getScaledHeight() - 12;
+            int y = new ScaledResolution(mc).getScaledHeight() - 12;
             mc.fontRendererObj.drawStringWithShadow(text, 4, y, 0xFFFFFFFF);
         }
     }
